@@ -117,7 +117,7 @@ public class ParkingLot extends AbstractParkingLot {
     }
 
     @Override
-    boolean isEmpty() {
+    public boolean isEmpty() {
         return clients.isEmpty();
     }
 }
