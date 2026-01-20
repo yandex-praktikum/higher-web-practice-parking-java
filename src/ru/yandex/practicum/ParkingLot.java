@@ -22,6 +22,19 @@ public class ParkingLot extends AbstractParkingLot {
         premiumSpots = Math.max(0, premiumSpots);
         int normalSpots = Math.max(0, totalSpots - electricSpots - premiumSpots);
 
+        if (totalSpots < electricSpots + premiumSpots) {
+            System.out.println("Сумма мест для электромобилей и премиум-автомобилей превышает общее количество мест.");
+            System.out.println("Количество выделенных для электромобилей и премиум-автомобилей мест будет пропорционально сокращено");
+            int sumSpots = electricSpots + premiumSpots;
+            // Сокращаем большее число, таким образом ненулевое меньшее сократится как минимум до 1
+            if (electricSpots >= premiumSpots) {
+                electricSpots = (electricSpots * totalSpots) / sumSpots;
+            } else {
+                premiumSpots = (premiumSpots * totalSpots) / sumSpots;
+                electricSpots = totalSpots - premiumSpots;
+            }
+        }
+
         for (int i = 0; i < normalSpots; ++i) {
             spots.add(new Spot(i, CarType.NORMAL));
             freeNormalSpots.add(i);
@@ -119,5 +132,17 @@ public class ParkingLot extends AbstractParkingLot {
     @Override
     public boolean isEmpty() {
         return clients.isEmpty();
+    }
+
+    public Queue<Integer> getFreeNormalSpots() {
+        return freeNormalSpots;
+    }
+
+    public Queue<Integer> getFreeElectricSpots() {
+        return freeElectricSpots;
+    }
+
+    public Queue<Integer> getFreePremiumSpots() {
+        return freePremiumSpots;
     }
 }

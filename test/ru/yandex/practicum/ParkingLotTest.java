@@ -2,8 +2,7 @@ package ru.yandex.practicum;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class ParkingLotTest {
     private AbstractParkingLot parkingLot;
@@ -76,5 +75,23 @@ class ParkingLotTest {
         parkingLot.leave(car2.getNumber());
         parkingLot.leave(car1.getNumber());
         assertTrue(parkingLot.isEmpty());
+    }
+
+    @Test
+    void shouldReduceElectroAndPremiumSpotsWhenTheirSumIsMoreThenTotal() {
+        ParkingLot parkingLot = new ParkingLot(10,6,6);
+        assertEquals(0, parkingLot.getFreeNormalSpots().size());
+        assertEquals(5, parkingLot.getFreeElectricSpots().size());
+        assertEquals(5, parkingLot.getFreePremiumSpots().size());
+
+        parkingLot = new ParkingLot(10,1000,6);
+        assertEquals(0, parkingLot.getFreeNormalSpots().size());
+        assertEquals(9, parkingLot.getFreeElectricSpots().size());
+        assertEquals(1, parkingLot.getFreePremiumSpots().size());
+
+        parkingLot = new ParkingLot(10,6,1000);
+        assertEquals(0, parkingLot.getFreeNormalSpots().size());
+        assertEquals(1, parkingLot.getFreeElectricSpots().size());
+        assertEquals(9, parkingLot.getFreePremiumSpots().size());
     }
 }
