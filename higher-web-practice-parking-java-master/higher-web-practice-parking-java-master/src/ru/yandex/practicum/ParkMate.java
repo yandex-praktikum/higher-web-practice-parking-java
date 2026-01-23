@@ -3,12 +3,16 @@ package ru.yandex.practicum;
 import java.util.*;
 import java.util.stream.Collectors;
 
+// Класс ParkMate
 public class ParkMate {
-
+    // Возможные события (въезд, выезд или отсутствие действия)
     private static String[] EVENTS = {"ENTER", "LEAVE", "LEAVE", "ENTER", "LEAVE", "LEAVE", "PASS"};
+    // Возможные типы автомобилей
     private static String[] CAR_TYPES = {"NORMAL", "ELECTRIC", "PREMIUM"};
+    // Набор букв для генерации номера автомобиля
     private static Character[] NUMA = {'A', 'B', 'Е', 'K', 'M', 'H', 'O', 'P', 'C', 'T', 'Y', 'X'};
 
+    // Главный метод
     public static void main(String[] args) throws InterruptedException {
         System.out.println("parking open");
         int totalSpots = Math.max(20, (int) Math.round(Math.random() * 100));
@@ -61,6 +65,7 @@ public class ParkMate {
         System.out.println("parking closed");
     }
 
+    // Метод генерации случайного события
     public static void generateEvent(AbstractParkingLot parkingLot) throws ParkingException {
         String nextEvent =  EVENTS[(int)(Math.random() * EVENTS.length)];
         if(nextEvent.equals("ENTER")) {
@@ -80,18 +85,18 @@ public class ParkMate {
                 parkingLot.leave(candidate);
             }
         } else if(nextEvent.equals("PASS")) {
-            //do nothing :)
         } else {
             throw new RuntimeException("unknown event " + nextEvent);
         }
     }
-
+    // Вложенный класс для проверки логики
     private static class ValidationParkingLot extends AbstractParkingLot {
-
+        // Массив состояний парковочных мест
         private Character[] state;
-
+        // Номер машины и тип места
         private HashMap<String, Character> numbers;
 
+        // Конструктор класса ValidationParkingLot
         public ValidationParkingLot(int totalSpots, int electricSpots, int premiumSpots) {
             super(totalSpots, electricSpots, premiumSpots);
             state = new Character[totalSpots];
@@ -109,6 +114,7 @@ public class ParkMate {
             System.out.println("parking started " + Arrays.toString(state));
         }
 
+        // Метод для обработки въезда
         @Override
         public void enter(String carType, String number) throws ParkingException {
             if(numbers.containsKey(number)){
@@ -131,6 +137,7 @@ public class ParkMate {
             System.out.println(number + " parked at " + place + p);
         }
 
+        // Метод для обработки выезда
         @Override
         public void leave(String number) throws ParkingException {
             if(!numbers.containsKey(number)){
@@ -153,11 +160,13 @@ public class ParkMate {
             System.out.println(number + " leaved from " + place + p);
         }
 
+        // Метод для возвращения номеров припаркованных машин
         @Override
         public Set<String> getNumbers() {
             return numbers.keySet();
         }
 
+        // Метод проверяет пуста ли парковка
         @Override
         boolean isEmpty() {
             return numbers.isEmpty();
